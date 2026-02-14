@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberWolf</title>
+    <link rel="stylesheet" href="../src/css/style.css">
+    <link rel="stylesheet" href="../src/css/responsive.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen active">
+            <div class="loading-container">
+                <h1 class="game-title">🐺 CYBERWOLF 🐺</h1>
+                <p class="loading-text">Memuat permainan...</p>
+                <div class="spinner"></div>
+            </div>
+        </div>
+
+        <!-- Main Menu Screen -->
+        <div id="menu-screen" class="screen">
+            <div class="menu-container">
+                <h1 class="game-title">🐺 CYBERWOLF GAME 🐺</h1>
+                <p class="tagline">Bertahan, Berbohong, Menang</p>
+                
+                <div class="menu-buttons">
+                    <button class="btn btn-primary" id="btn-new-game">Permainan Baru</button>
+                    <button class="btn btn-secondary" id="btn-join-game">Bergabung Permainan</button>
+                    <button class="btn btn-tertiary" id="btn-rules">Aturan Permainan</button>
+                    <button class="btn btn-tertiary" id="btn-settings">Pengaturan</button>
+                </div>
+
+                <div class="info-stats">
+                    <p>pemain aktif: <span id="active-players">0</span></p>
+                    <p>permainan sedang berjalan: <span id="active-games">0</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create/Join Game Screen -->
+        <div id="lobby-screen" class="screen">
+            <div class="lobby-container">
+                <h2>Buat atau Bergabung Permainan</h2>
+                
+                <div class="lobby-content">
+                    <div class="lobby-section">
+                        <h3>Buat Permainan Baru</h3>
+                        <div class="input-group">
+                            <input type="text" id="player-name" placeholder="Nama Pemain" maxlength="20">
+                            <input type="number" id="max-players" min="5" max="20" value="10" placeholder="Jumlah Pemain">
+                        </div>
+                        <button class="btn btn-primary" id="btn-create">Buat Permainan</button>
+                    </div>
+
+                    <div class="divider">atau</div>
+
+                    <div class="lobby-section">
+                        <h3>Bergabung Permainan</h3>
+                        <input type="text" id="game-code" placeholder="Kode Permainan (contoh: ABC123)" maxlength="6">
+                        <button class="btn btn-secondary" id="btn-join">Bergabung</button>
+                        
+                        <div id="available-games" class="available-games">
+                            <!-- Games list will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-back" id="btn-back-menu">← Kembali</button>
+            </div>
+        </div>
+
+        <!-- Game Room Screen -->
+        <div id="room-screen" class="screen">
+            <div class="room-container">
+                <div class="room-header">
+                    <h2>Kode Permainan: <span id="room-code">-</span></h2>
+                    <button class="btn-close" id="btn-leave-room">✕</button>
+                </div>
+
+                <div class="room-content">
+                    <div class="players-list">
+                        <h3>Pemain (<span id="player-count">0</span>/<span id="max-player-count">0</span>)</h3>
+                        <div id="players-container" class="players-container">
+                            <!-- Players will be listed here -->
+                        </div>
+                    </div>
+
+                    <div class="game-settings">
+                        <h3>Pengaturan Permainan</h3>
+                        <div class="setting-group">
+                            <label>Mode Sulit:</label>
+                            <input type="checkbox" id="hard-mode" class="game-option">
+                        </div>
+                        <div class="setting-group">
+                            <label>Waktu Diskusi (detik):</label>
+                            <input type="number" id="discussion-time" min="10" max="300" value="120" class="game-option">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="room-actions">
+                    <button class="btn btn-primary" id="btn-start-game" disabled>Mulai Permainan</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Playing Screen -->
+        <div id="game-screen" class="screen">
+            <div class="game-container">
+                <div class="game-header">
+                    <div class="game-info">
+                        <p>Hari: <span id="game-day">1</span></p>
+                        <p>Tahap: <span id="game-phase">Siang</span></p>
+                        <p>Waktu: <span id="countdown-timer">120</span>s</p>
+                    </div>
+                    <div class="game-status">
+                        <span id="game-status-text">Diskusi</span>
+                    </div>
+                </div>
+
+                <div class="game-content">
+                    <!-- Role Reveal/Card -->
+                    <div id="role-card" class="role-card">
+                        <h3>Peran Anda</h3>
+                        <div id="role-display" class="role-display">
+                            <!-- Role will be shown here -->
+                        </div>
+                    </div>
+
+                    <div class="game-main">
+                        <!-- Chat/Discussion Area -->
+                        <div class="discussion-area">
+                            <h3>Diskusi</h3>
+                            <div id="chat-messages" class="chat-messages">
+                                <!-- Messages will appear here -->
+                            </div>
+                            <div class="chat-input-area">
+                                <input type="text" id="chat-input" placeholder="Tulis pesan...">
+                                <button id="btn-send-message" class="btn btn-small">Kirim</button>
+                            </div>
+                        </div>
+
+                        <!-- Players Status -->
+                        <div class="players-status">
+                            <h3>Status Pemain</h3>
+                            <div id="players-game-status" class="players-list">
+                                <!-- Player status will be shown here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Voting/Action Area -->
+                    <div id="action-area" class="action-area">
+                        <h3>Kelompokkan Suara</h3>
+                        <div id="voting-options" class="voting-options">
+                            <!-- Voting buttons will appear here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="results-container">
+                <h2 id="result-title">Permainan Berakhir</h2>
+                
+                <div class="winner-section">
+                    <p id="winner-text"></p>
+                </div>
+
+                <div class="results-stats">
+                    <h3>Statistik Permainan</h3>
+                    <div id="game-stats-display">
+                        <!-- Stats will be shown here -->
+                    </div>
+                </div>
+
+                <div class="results-actions">
+                    <button class="btn btn-primary" id="btn-play-again">Mainkan Lagi</button>
+                    <button class="btn btn-secondary" id="btn-back-menu-results">Kembali ke Menu</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rules Modal -->
+        <div id="rules-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Aturan Permainan Cyberwolf</h2>
+                    <button class="btn-close" id="btn-close-rules">✕</button>
+                </div>
+                <div class="modal-body">
+                    <h3>Cara Bermain</h3>
+                    <p>Cyberwolf adalah permainan strategi sosial yang melibatkan berbohong, deducation, dan persuasi.</p>
+                    
+                    <h4>Peran Pemain:</h4>
+                    <ul>
+                        <li><strong>Cyberwolf:</strong> Bekerja sama untuk membunuh semua penduduk desa</li>
+                        <li><strong>Penduduk Desa:</strong> Temukan dan voting keluar semua cyberwolf</li>
+                        <li><strong>Seer:</strong> Setiap malam dapat melihat peran 1 pemain</li>
+                    </ul>
+
+                    <h4>Tahap Permainan:</h4>
+                    <ul>
+                        <li><strong>Siang:</strong> Semua pemain mendiskusikan dan voting untuk mengeluarkan orang</li>
+                        <li><strong>Malam:</strong> Cyberwolf memilih korban, Seer melihat peran</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="btn-close-rules-bottom">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../src/js/config.js"></script>
+    <script src="../src/js/game.js"></script>
+    <script src="../src/js/ui.js"></script>
+    <script src="../src/js/socket.js"></script>
+    <script src="../src/js/main.js"></script>
+</body>
+</html>

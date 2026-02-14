@@ -1,0 +1,408 @@
+/* ========================================
+   CYBERWOLF GAME - RESPONSIVE STYLESHEET
+   ======================================== */
+
+/* TABLET (768px and below) */
+@media (max-width: 768px) {
+    .game-title {
+        font-size: 2em;
+    }
+
+    .tagline {
+        font-size: 1em;
+    }
+
+    .menu-container,
+    .lobby-container,
+    .room-container,
+    .results-container {
+        padding: 25px;
+        width: 95%;
+    }
+
+    .lobby-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .divider {
+        writing-mode: horizontal-tb;
+        text-align: center;
+        margin: 10px 0;
+    }
+
+    .room-content {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .game-content {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .role-card {
+        order: -1;
+    }
+
+    .game-main {
+        min-height: 300px;
+    }
+
+    .discussion-area {
+        max-height: 400px;
+    }
+
+    .game-info {
+        gap: 15px;
+        font-size: 0.95em;
+    }
+
+    .voting-options {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    }
+}
+
+/* MOBILE (480px and below) */
+@media (max-width: 480px) {
+    * {
+        font-size: 14px;
+    }
+
+    .game-title {
+        font-size: 1.5em;
+        margin-bottom: 10px;
+    }
+
+    .tagline {
+        font-size: 0.9em;
+        margin-bottom: 20px;
+    }
+
+    .menu-container,
+    .lobby-container,
+    .room-container,
+    .results-container {
+        padding: 15px;
+        width: 100%;
+        max-width: none;
+        border-radius: 5px;
+    }
+
+    .menu-buttons {
+        gap: 8px;
+    }
+
+    .btn {
+        padding: 10px 16px;
+        font-size: 0.9em;
+        letter-spacing: 0.5px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="checkbox"] {
+        padding: 8px;
+        font-size: 0.9em;
+    }
+
+    .input-group {
+        gap: 8px;
+    }
+
+    .lobby-section {
+        min-width: 100%;
+        padding: 12px;
+    }
+
+    .available-games {
+        max-height: 150px;
+    }
+
+    .game-item {
+        padding: 8px;
+        margin-bottom: 6px;
+    }
+
+    .room-header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    .btn-close {
+        align-self: flex-end;
+    }
+
+    .room-content {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .players-list,
+    .game-settings {
+        padding: 12px;
+    }
+
+    .players-container {
+        max-height: 200px;
+    }
+
+    .setting-group {
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+    }
+
+    .room-actions {
+        flex-direction: column;
+    }
+
+    .game-container {
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+        border-width: 1px;
+    }
+
+    .game-header {
+        padding: 10px 12px;
+    }
+
+    .game-info {
+        gap: 12px;
+        font-size: 0.85em;
+    }
+
+    .game-info p {
+        white-space: nowrap;
+    }
+
+    .game-status {
+        padding: 6px 12px;
+        font-size: 0.9em;
+    }
+
+    .game-content {
+        grid-template-columns: 1fr;
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .role-card {
+        padding: 15px;
+        border-radius: 5px;
+    }
+
+    .role-card h3 {
+        font-size: 0.9em;
+        margin-bottom: 10px;
+    }
+
+    .role-display {
+        font-size: 2em;
+    }
+
+    .game-main {
+        min-height: 250px;
+        gap: 10px;
+    }
+
+    .discussion-area {
+        padding: 12px;
+    }
+
+    .discussion-area h3,
+    .players-status h3,
+    .action-area h3 {
+        font-size: 1em;
+        margin-bottom: 8px;
+    }
+
+    .chat-messages {
+        gap: 6px;
+        margin-bottom: 8px;
+    }
+
+    .chat-message {
+        padding: 6px 10px;
+        font-size: 0.9em;
+    }
+
+    .chat-input-area {
+        gap: 5px;
+    }
+
+    .chat-input-area input,
+    .chat-input-area .btn {
+        font-size: 0.85em;
+    }
+
+    .players-status,
+    .action-area {
+        padding: 12px;
+    }
+
+    .voting-options {
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+        gap: 8px;
+    }
+
+    .vote-btn {
+        padding: 8px;
+        font-size: 0.85em;
+        border-radius: 3px;
+    }
+
+    .player-item {
+        padding: 8px;
+        font-size: 0.9em;
+    }
+
+    .modal-content {
+        width: 95%;
+        max-height: 90vh;
+    }
+
+    .modal-header {
+        padding: 15px;
+    }
+
+    .modal-header h2 {
+        font-size: 1.2em;
+    }
+
+    .modal-body {
+        padding: 15px;
+    }
+
+    .modal-body h3 {
+        font-size: 1em;
+        margin-top: 12px;
+    }
+
+    .modal-body h4 {
+        font-size: 0.95em;
+    }
+
+    .modal-body ul {
+        margin-left: 15px;
+        line-height: 1.6;
+    }
+
+    .winner-section {
+        padding: 20px;
+        font-size: 1.1em;
+    }
+
+    .results-stats {
+        padding: 15px;
+    }
+
+    .stat-item {
+        padding: 8px;
+        font-size: 0.9em;
+    }
+
+    .results-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .info-stats {
+        padding: 12px;
+        font-size: 0.9em;
+    }
+
+    .info-stats p {
+        margin: 6px 0;
+    }
+
+    ::-webkit-scrollbar {
+        width: 6px;
+    }
+}
+
+/* SMALL MOBILE (320px and below) */
+@media (max-width: 320px) {
+    * {
+        font-size: 12px;
+    }
+
+    .game-title {
+        font-size: 1.2em;
+    }
+
+    .menu-container,
+    .lobby-container,
+    .room-container,
+    .results-container {
+        padding: 10px;
+    }
+
+    .btn {
+        padding: 8px 12px;
+        font-size: 0.8em;
+    }
+
+    .game-info {
+        font-size: 0.75em;
+        gap: 8px;
+    }
+
+    .role-display {
+        font-size: 1.5em;
+    }
+
+    .voting-options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* LANDSCAPE MODE */
+@media (max-height: 600px) and (orientation: landscape) {
+    .game-container {
+        height: 100%;
+    }
+
+    .game-content {
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .discussion-area {
+        max-height: 200px;
+    }
+
+    .role-card {
+        padding: 10px;
+    }
+
+    .chat-messages {
+        gap: 4px;
+    }
+}
+
+/* LARGE SCREENS (1920px and above) */
+@media (min-width: 1920px) {
+    .menu-container,
+    .lobby-container,
+    .room-container,
+    .results-container {
+        max-width: 900px;
+        padding: 60px;
+    }
+
+    .game-content {
+        grid-template-columns: 300px 1fr 300px;
+        gap: 20px;
+    }
+
+    .game-title {
+        font-size: 4em;
+    }
+
+    .voting-options {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+}

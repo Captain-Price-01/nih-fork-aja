@@ -1,0 +1,38 @@
+{
+  "name": "cyberwolf-game",
+  "version": "1.0.0",
+  "description": "Online multiplayer Cyberwolf game",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "nodemon server/index.js",
+    "test": "jest --detectOpenHandles",
+    "lint": "eslint server src"
+  },
+  "keywords": [
+    "cyberwolf",
+    "werewolf",
+    "game",
+    "multiplayer",
+    "online",
+    "mafia"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.5.4",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22",
+    "jest": "^29.5.0",
+    "eslint": "^8.40.0"
+  },
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  }
+}
